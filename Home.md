@@ -1,4 +1,4 @@
-#SpriteEz
+# SpriteEz
 A common technique to improve the performance of a web site is to use [CSS Sprites](https://www.w3schools.com/Css/css_image_sprites.asp). The idea being that all the many small image files typically used in a web site a combined into one big image, and then CSS is used to clip out the appropriate image where you want to use it. This means that the client browser does not have to load hundreds of small image files, reducing the thread load and the browser and the number of http requests and http response headers involved in the load.
 
 This is a useful technique, however, it can be a pain to implement since you have to constantly maintain the big image and the corresponding CSS file. SpriteEz is a tool designed to make this very easy. It is incorporated directly into your Visual Studio (or other build tool) build. The user need only specify all the small image files and SpriteEz automatically generates the large PNG and the CSS file that you actually load in the web site.

@@ -57,11 +57,32 @@ If the image is inline you can simply use an inline block instead. SpriteEz make
 
 ## Options
 Options for SpriteEz can either be given in the command line or in a config file. For the config file you can call this command:
-``
+```
 SpriteEz -config config.json
 ```
 
 The option names on the command line are the same as the properties in the config file, so you may use either. (Though the command line overrides options in the config file:
+
+* img-file -- default: "sprite.png". This is the name of the image file that is generated.
+* css-file -- default "sprite.css". This is the name of the css file that is generated.
+* help-file -- default "sprite.html". This is the name of the help html file that shows how to use the classes.
+* highlight -- default "true". If true then highlight images are generated when they are missing.
+* disable -- default "true". If true then disabled images are generated when they are missing.
+* generate-help -- default "true". If true it generates the sprite.html file.
+* hmultiplier -- default "1.2". This is the multiplier that is applied to the brightness in the auto-generated highlight images.
+* image-class -- default "sprite-ez". This is the name of the class that is needed to preceed the image class.
+* gray-pixel-threshold -- default "0.0118". This is a threshold used to determine when a pixel is gray. Gray pixels are not adjusted for highlight or gray, since they tend to just become black, which leads to shadows losing their subtlty. This figure is the percentage band between R, G and B channels to determine if a pixel is considered close enough to be gray.
+* generate-with-filters -- default: "false". If this is true, the highlight and gray color changes are done not with images by with CSS adjustments.
+
+The next group of options specify what a line in the CSS file looks like. It uses various macros to substitute the necessary parts. $$NAME$$ is the name of the image (that is to say the filename, stripped of PNG or GIF.) $$IMAGE_CLASS$$ is the name of the image class specified with the image-class option. $$CSS$$ is the CSS generated to access the sprite. $$FILE$$ is the value of the img-file parameter.
+
+* ntemplate -- Default `".$$IMAGE-CLASS$$.$$NAME$$, .$$IMAGE-CLASS$$.$$NAME$$_N { $$CSS$$ }"`. Template for normal image.
+* htemplate -- `".$$IMAGE-CLASS$$.$$NAME$$:hover, .$$IMAGE-CLASS$$.$$NAME$$_H {$$CSS$$ }"`. Template for highlight image.
+* dtemplate -- `".$$IMAGE-CLASS$$.$$NAME$$:disabled, .$$IMAGE-CLASS$$.$$NAME$$_D { $$CSS$$ }"`. Template for disabled image.
+* imgtemplate -- `".$$IMAGE-CLASS$$ { background-image: url('./$$FILE$$') !important; background-repeat: no-repeat !important; }"`. Template for the shared class applied to all images.
+
+## Types of image supported
+SpriteEz currently supports non animated PNG and GIF files. These are the common types of file used for this. It is incompatible with jpg or other photographic image formats, and that is by design. Currently SVG is not supported, however this is a planned future enhancement.
 
 
 

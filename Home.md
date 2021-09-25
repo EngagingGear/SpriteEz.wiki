@@ -28,3 +28,40 @@ The first file is the png combining all the others, you don't need to do much wi
 ```
 
 The third file does not need to be copied. It is a convenience for the programmer. It shows all the icons and underneath gives an example of how to use that icon. You can click on the text to copy it to the clipboard.
+
+## How to use the Sprites
+The sprites generate several CSS classes. The class names are based on the original filename of the image file. Let's say for example, we have two images called left.png and right.png, perhaps the images are arrows.  For each image four classes will be created:
+
+* left_N: this is the regular image for the left icon
+* left_D: this is the disabled image for the left icon
+* left_H: this is the highlighted image for the left icon
+* left: this is an class that shares all the preceding icons in one class.
+
+(Please note, you can change these suffixes to something else in the config file described later, but these are the defaults.)
+The last class combines the other the other three:
+* When the element is :hover it shows the highlighted image
+* When the element is :disabled it shows the disabled image
+* Otherwise it shows the regular image.
+
+So to use this image we might use something like:
+```
+<div class="SpriteEz left"><div>
+```
+Note we must use the SpriteEz class too since both must be used to set the class for this div.
+
+Please note that the _D and _H files are automatically generated if the images of that name do not exist. However, if the user wants a customized disabled image, for example, they would simply include a left_D.png file in the images passed to SpriteEz and that one would automatically be used instead of a generated image.
+
+If the image is inline you can simply use an inline block instead. SpriteEz makes this easy by adding a class:
+
+<div class="SpriteEz-Inline left"></div>
+
+## Options
+Options for SpriteEz can either be given in the command line or in a config file. For the config file you can call this command:
+``
+SpriteEz -config config.json
+```
+
+The option names on the command line are the same as the properties in the config file, so you may use either. (Though the command line overrides options in the config file:
+
+
+

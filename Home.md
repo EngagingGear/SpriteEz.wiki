@@ -7,7 +7,7 @@ Images are often needed in several states, a standard state, a grayed out state 
 
 Finally, SpriteEz incorporates PNG compression optionally. This will try various algorithms on the PNG file to make it as small as possible in a lossless manner. This is an option that should be turned on only for release builds since it can be time consuming to try all the variants.
 
-## How to use
+## How to generate the sprites
 First of all download the installer and install the software. (You can if you prefer build it directly from the source code too.)
 
 Once there you must incorporate the SpriteEz process into your build. For example in Visual Studio:

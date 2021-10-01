@@ -18,13 +18,15 @@ SpriteEz.exe folder/*.png
 ```
 
 This will cause the combined png file to be created out of all png files in folder. In that same folder it will create three files:
+
 * sprite.png
 * sprite.css
 * sprite.html
+
 The first file is the png combining all the others, you don't need to do much with this file except ensure that it is copied during deployment. The second is the css file giving you access to the sprite classes. Files using the sprites must have a link to this in their <head> element:
 
 ```
-<link rel="stylesheet" href="~/folder/sprite.css">
+<link rel="stylesheet" href="./sprite.css">
 ```
 
 The third file does not need to be copied. It is a convenience for the programmer. It shows all the icons and underneath gives an example of how to use that icon. You can click on the text to copy it to the clipboard.
@@ -38,6 +40,7 @@ The sprites generate several CSS classes. The class names are based on the origi
 * left: this is an class that shares all the preceding icons in one class.
 
 (Please note, you can change these suffixes to something else in the config file described later, but these are the defaults.)
+
 The last class combines the other the other three:
 * When the element is :hover it shows the highlighted image
 * When the element is :disabled it shows the disabled image
@@ -45,20 +48,26 @@ The last class combines the other the other three:
 
 So to use this image we might use something like:
 ```
-<div class="SpriteEz left"><div>
+<div class="sprite-ez left"><div>
 ```
-Note we must use the SpriteEz class too since both must be used to set the class for this div.
+Note we must use the `sprite-ez` class too since both must be used to set the class for this div.
+Of course you can customize what that class name is in the configuration parameters given below
 
 Please note that the _D and _H files are automatically generated if the images of that name do not exist. However, if the user wants a customized disabled image, for example, they would simply include a left_D.png file in the images passed to SpriteEz and that one would automatically be used instead of a generated image.
 
 If the image is inline you can simply use an inline block instead. SpriteEz makes this easy by adding a class:
 
-<div class="SpriteEz-Inline left"></div>
+<div class="sprite-ez-inline left"></div>
 
 ## Options
 Options for SpriteEz can either be given in the command line or in a config file. For the config file you can call this command:
 ```
 SpriteEz -config config.json
+```
+The config file is simply a json with the same names at the parameter:
+
+```
+{ img-file: mysprite.png; css-file: mysprite.css; }
 ```
 
 The option names on the command line are the same as the properties in the config file, so you may use either. (Though the command line overrides options in the config file:
@@ -72,7 +81,12 @@ The option names on the command line are the same as the properties in the confi
 * hmultiplier -- default "1.2". This is the multiplier that is applied to the brightness in the auto-generated highlight images.
 * image-class -- default "sprite-ez". This is the name of the class that is needed to preceed the image class.
 * gray-pixel-threshold -- default "0.0118". This is a threshold used to determine when a pixel is gray. Gray pixels are not adjusted for highlight or gray, since they tend to just become black, which leads to shadows losing their subtlty. This figure is the percentage band between R, G and B channels to determine if a pixel is considered close enough to be gray.
+* highlighted-css-suffix -- default: "_H". This is the suffix to the class that indicates that the highlight image should be used. When this suffix is given on an image file it is assumed to be the highlighted version of the image, so no highlight is generated.
+* disabled-css-suffix -- default: "_D". This is the suffix to the class that indicates that the disabled image should be used. When this suffix is given on an image file it is assumed to be the disabled version of the image, so no disabled is generated.
+* normal-css-suffix -- default: "_N". This is the suffix to the class that indicates that the normal image should be used.
 * generate-with-filters -- default: "false". If this is true, the highlight and gray color changes are done not with images by with CSS adjustments.
+* out-dir: normally the sprite.png, sprite.css and sprite.html file will be generated in the same folder as the images (specifically, the same folder as the folder containing the first image listed) unless overridden by the parameters above. However, if you set out-dir they will instead be created in that folder.
+* compress -- default: "false". When specified SpriteEz tries very hard to compress the png file as small as possible. Please note that this can be quite a time consuming process since it tries multiple algorithms to find the one the gives the best result, so this is only recommended for release builds.
 
 The next group of options specify what a line in the CSS file looks like. It uses various macros to substitute the necessary parts. $$NAME$$ is the name of the image (that is to say the filename, stripped of PNG or GIF.) $$IMAGE_CLASS$$ is the name of the image class specified with the image-class option. $$CSS$$ is the CSS generated to access the sprite. $$FILE$$ is the value of the img-file parameter.
 

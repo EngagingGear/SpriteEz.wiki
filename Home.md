@@ -5,7 +5,9 @@ This is a useful technique, however, it can be a pain to implement since you hav
 
 Images are often needed in several states, a standard state, a grayed out state for disabled, and a highlighted state -- either to indicate selected or as a mouse hover. Generally these images need to all be generated separately. However, SpriteEz can generate the gray and the highlight image automatically from a base image. Of course if you want to manually create these derived images, you can do so, and SpriteEz will respect that too. But by default SpriteEz will generate highlight and disabled images for all those images that do not have them.
 
-Finally, SpriteEz incorporates PNG compression optionally. This will try various algorithms on the PNG file to make it as small as possible in a lossless manner. This is an option that should be turned on only for release builds since it can be time consuming to try all the variants.
+Finally, SpriteEz incorporates PNG compression optionally. This will try various algorithms on the PNG file to make it as small as possible in a lossless manner. This is an option that should be turned on only for release builds since it can be time consuming to try all the variants. However, this compression can be really quite significant. For example, in the simple set of icons in the test program (which you download when you download the source for this library) compresses from an image file of 99KB to 25KB. This is with just four source images.
+
+Please note, compression is performed with a variant of the <a href=" https://archive.codeplex.com/?p=nquant">nQuant library</a>, to whom we give all due credit.
 
 ## How to generate the sprites
 First of all download the installer and install the software. (You can if you prefer build it directly from the source code too.)

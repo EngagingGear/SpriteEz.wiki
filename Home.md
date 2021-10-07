@@ -12,6 +12,8 @@ Please note, compression is performed with a variant of the <a href=" https://ar
 ## How to generate the sprites
 First of all download the installer and install the software. (You can if you prefer build it directly from the source code too.)
 
+[Installers are here](https://github.com/EngagingGear/SpriteEz/releases/tag/installers)
+
 Once there you must incorporate the SpriteEz process into your build. For example in Visual Studio:
 * Right click on the properties of the web project
 * Under build events under Prebuild events add the following:

@@ -108,7 +108,7 @@ Normally SpriteEz generates a sprite image as one large image and then reference
 
 ```
 .sprite-ez.calculator, .sprite-ez-inline.calculator,.sprite-ez.calculator_n {
-    background-image: url(data:image/png;charset=utf-8;base64,**iVBORw0KGgoAAAANSUhEUgA...5CYII=**);
+    background-image: url(data:image/png;charset=utf-8;base64,iVBORw0KGgoAAAANSUhEUgA...5CYII=);
     background-repeat: no-repeat;
     background-position: center;
     height: 48px;
@@ -116,7 +116,7 @@ Normally SpriteEz generates a sprite image as one large image and then reference
 }
 ```
 
-You will see that this CSS line doesn't reference an external png file, rather it embeds the data (shown truncated in bold.)
+You will see that this CSS line doesn't reference an external png file, rather it embeds the data, here it is iVBORw0KGgoAAAANSUhEUgA...5CYII=, where the ... indicates data shortened since it would be hard to fit on this page.
 
 This offers a major advantage, which is that some clients will not show images referenced like that (email clients for example.) References images are often used by tracking software to determine when a recipient opens an email, and, to protect their privacy, some email clients simply block references to external image files.
 

@@ -91,6 +91,7 @@ The option names on the command line are the same as the properties in the confi
 * generate-with-filters -- default: "false". If this is true, the highlight and gray color changes are done not with images by with CSS adjustments.
 * out-dir: normally the sprite.png, sprite.css and sprite.html file will be generated in the same folder as the images (specifically, the same folder as the folder containing the first image listed) unless overridden by the parameters above. However, if you set out-dir they will instead be created in that folder.
 * compress -- default: "false". When specified SpriteEz tries very hard to compress the png file as small as possible. Please note that this can be quite a time consuming process since it tries multiple algorithms to find the one the gives the best result, so this is only recommended for release builds.
+* embed -- generates CSS rules with embedded images rather than url references. See the section on Embedded Images
 
 The next group of options specify what a line in the CSS file looks like. It uses various macros to substitute the necessary parts. $$NAME$$ is the name of the image (that is to say the filename, stripped of PNG or GIF.) $$IMAGE_CLASS$$ is the name of the image class specified with the image-class option. $$CSS$$ is the CSS generated to access the sprite. $$FILE$$ is the value of the img-file parameter.
 
@@ -102,5 +103,21 @@ The next group of options specify what a line in the CSS file looks like. It use
 ## Types of image supported
 SpriteEz currently supports non animated PNG and GIF files. These are the common types of file used for this. It is incompatible with jpg or other photographic image formats, and that is by design. Currently SVG is not supported, however this is a planned future enhancement.
 
+## Embedded Images
+Normally SpriteEz generates a sprite image as one large image and then references parts of it. This image is a standard png file. However, SpriteEZ also has the ability to generate embedded images. With this technique the image is actually stored within the CSS file itself, there is not separate image file. For example:
 
+```
+.sprite-ez.calculator, .sprite-ez-inline.calculator,.sprite-ez.calculator_n {
+    background-image: url(data:image/png;charset=utf-8;base64,**iVBORw0KGgoAAAANSUhEUgA...5CYII=**);
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 48px;
+    width: 100%;
+}
+```
 
+You will see that this CSS line doesn't reference an external png file, rather it embeds the data (shown truncated in bold.)
+
+This offers a major advantage, which is that some clients will not show images referenced like that (email clients for example.) References images are often used by tracking software to determine when a recipient opens an email, and, to protect their privacy, some email clients simply block references to external image files.
+
+However, using these embedded images they will appear in html email clients without the security implications. 

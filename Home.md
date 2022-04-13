@@ -5,6 +5,8 @@ This is a useful technique, however, it can be a pain to implement since you hav
 
 Images are often needed in several states, a standard state, a grayed out state for disabled, and a highlighted state -- either to indicate selected or as a mouse hover. Generally these images need to all be generated separately. However, SpriteEz can generate the gray and the highlight image automatically from a base image. Of course if you want to manually create these derived images, you can do so, and SpriteEz will respect that too. But by default SpriteEz will generate highlight and disabled images for all those images that do not have them.
 
+SpriteEz also adds a new feature where you can generate different sprites for different form factors. So, for example, you can automatically resize images for smaller screens based on very large images. These are then configured in such a way that the smaller screen web page will only pull the resized images and thus reduce the size of the mages pulled in. This technique is explained in the section on Autoresizeable Images.
+
 Finally, SpriteEz incorporates PNG compression optionally. This will try various algorithms on the PNG file to make it as small as possible in a lossless manner. This is an option that should be turned on only for release builds since it can be time consuming to try all the variants. However, this compression can be really quite significant. For example, in the simple set of icons in the test program (which you download when you download the source for this library) compresses from an image file of 99KB to 25KB. This is with just four source images.
 
 Please note, compression is performed with a variant of the <a href=" https://archive.codeplex.com/?p=nquant">nQuant library</a>, to whom we give all due credit.
@@ -83,15 +85,17 @@ The option names on the command line are the same as the properties in the confi
 * disable -- default "true". If true then disabled images are generated when they are missing.
 * generate-help -- default "true". If true it generates the sprite.html file.
 * hmultiplier -- default "1.2". This is the multiplier that is applied to the brightness in the auto-generated highlight images.
-* image-class -- default "sprite-ez". This is the name of the class that is needed to preceed the image class.
+* dmultiplier -- default "1.0". This is the multiplier that is applied to the brightness in the auto-generated disabled images.
+* image-class -- default "sprite-ez". This is the name of the css class that is needed to preceed the image css class.
 * gray-pixel-threshold -- default "0.0118". This is a threshold used to determine when a pixel is gray. Gray pixels are not adjusted for highlight or gray, since they tend to just become black, which leads to shadows losing their subtlty. This figure is the percentage band between R, G and B channels to determine if a pixel is considered close enough to be gray.
-* highlighted-css-suffix -- default: "_H". This is the suffix to the class that indicates that the highlight image should be used. When this suffix is given on an image file it is assumed to be the highlighted version of the image, so no highlight is generated.
-* disabled-css-suffix -- default: "_D". This is the suffix to the class that indicates that the disabled image should be used. When this suffix is given on an image file it is assumed to be the disabled version of the image, so no disabled is generated.
-* normal-css-suffix -- default: "_N". This is the suffix to the class that indicates that the normal image should be used.
+* highlighted-suffix -- default: "_H". This is the suffix to the class that indicates that the highlight image should be used. When this suffix is given on an image file it is assumed to be the highlighted version of the image, so no highlight is generated.
+* disabled-suffix -- default: "_D". This is the suffix to the class that indicates that the disabled image should be used. When this suffix is given on an image file it is assumed to be the disabled version of the image, so no disabled is generated.
+* normal-suffix -- default: "_N". This is the suffix to the class that indicates that the normal image should be used.
 * generate-with-filters -- default: "false". If this is true, the highlight and gray color changes are done not with images by with CSS adjustments.
 * out-dir: normally the sprite.png, sprite.css and sprite.html file will be generated in the same folder as the images (specifically, the same folder as the folder containing the first image listed) unless overridden by the parameters above. However, if you set out-dir they will instead be created in that folder.
 * compress -- default: "false". When specified SpriteEz tries very hard to compress the png file as small as possible. Please note that this can be quite a time consuming process since it tries multiple algorithms to find the one the gives the best result, so this is only recommended for release builds.
-* embed -- generates CSS rules with embedded images rather than url references. See the section on Embedded Images
+* embedded -- generates CSS rules with embedded images rather than url references. See the section on Embedded Images
+
 
 The next group of options specify what a line in the CSS file looks like. It uses various macros to substitute the necessary parts. $$NAME$$ is the name of the image (that is to say the filename, stripped of PNG or GIF.) $$IMAGE_CLASS$$ is the name of the image class specified with the image-class option. $$CSS$$ is the CSS generated to access the sprite. $$FILE$$ is the value of the img-file parameter.
 
@@ -99,6 +103,17 @@ The next group of options specify what a line in the CSS file looks like. It use
 * htemplate -- `".$$IMAGE-CLASS$$.$$NAME$$:hover, .$$IMAGE-CLASS$$.$$NAME$$_H {$$CSS$$ }"`. Template for highlight image.
 * dtemplate -- `".$$IMAGE-CLASS$$.$$NAME$$:disabled, .$$IMAGE-CLASS$$.$$NAME$$_D { $$CSS$$ }"`. Template for disabled image.
 * imgtemplate -- `".$$IMAGE-CLASS$$ { background-image: url('./$$FILE$$') !important; background-repeat: no-repeat !important; }"`. Template for the shared class applied to all images.
+
+
+The next group of options specify whether generated sprite images will be scaled for different screen sizes
+
+* auto-size-xs scaleFactor  -- adds sprite image scaled by scaleFactor and creates media breakpoint for extra small screens in resulting css file 
+* auto-size-sm scaleFactor  -- adds sprite image scaled by scaleFactor and creates media breakpoint for small screens in resulting css file
+* auto-size-md scaleFactor  -- adds sprite image scaled by scaleFactor and creates media breakpoint for medium screens in resulting css file
+* auto-size-lg scaleFactor  -- adds sprite image scaled by scaleFactor and creates media breakpoint for large screens in resulting css file
+* auto-size-xl scaleFactor  -- adds sprite image scaled by scaleFactor and creates media breakpoint for extra large in resulting css file
+* auto-size-xxl scaleFactor -- adds sprite image scaled by scaleFactor and creates media breakpoint for very big screens in resulting css file
+
 
 ## Types of image supported
 SpriteEz currently supports non animated PNG and GIF files. These are the common types of file used for this. It is incompatible with jpg or other photographic image formats, and that is by design. Currently SVG is not supported, however this is a planned future enhancement.
@@ -121,3 +136,36 @@ You will see that this CSS line doesn't reference an external png file, rather i
 This offers a major advantage, which is that some clients will not show images referenced like that (email clients for example.) References images are often used by tracking software to determine when a recipient opens an email, and, to protect their privacy, some email clients simply block references to external image files.
 
 However, using these embedded images they will appear in html email clients without the security implications. 
+
+## Autoresizable Images
+If at least one of auto-size- parameters is set then the sprite image scales by specified scale factor will be created for each of auto-size- parameters. 
+The css file will be created created for each of specified auto-size- parameters
+The main sprite css file will include entry with media breakpoint constraint for each of specified sizes.
+For example, user specified following auto-size- parameters:
+1.  "auto-size-xs":  0.33, 
+2.	"auto-size-md":  0.5, 
+3.	"auto-size-lg":  1 
+
+The application will generate three sets of sprite sprite images:
+1.	sprite-xs.img and sprite-xs.css
+2.	sprite-md.img and sprite-md.css
+3.	sprite-lg.img and sprite-lg.css
+Each of the sprite images will be scaled by the scale factor specified in parameters (0.33, 0.5, 1).
+At the end the main sprite.css file with the following content will be created.
+
+```
+@import url('./sprite-xs.css') (min-width: 0px) and (max-width: 767px);
+@import url('./sprite-md.css') (min-width: 768px) and (max-width: 991px);
+@import url('./sprite-lg.css') (min-width: 992px) and (max-width: 10000px);
+``` 
+It means that only the image that fits better to the user's device screen size will be used by browser
+
+The application supports following screen sizes:
+-	xs	-- Resolves to 0-575px range
+-	sm	-- Resolves to 576px screen size
+-	md	-- Resolves to 768px screen size
+-	lg	-- Resolves to 992px screen size
+-	xl	-- Resolves to 1200px screen size	
+-	xxl	-- Resolves to 1400px screen size	
+
+If some of the sizes are missing in parameters then the media breakpoint constraint will be defined by range from current size to the nearest higher size.
